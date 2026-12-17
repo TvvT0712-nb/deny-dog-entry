@@ -7,15 +7,19 @@
 Entry for the make.fun competition
 [u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f](https://make.fun/bounty/u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f).
 
-`main.py` draws one 1024×1024 editorial cartoon — a golden retriever
-sitting proudly in the exploded fluff of a sofa cushion, paw raised,
-side-eyeing the viewer: "THIS CUSHION? NEVER MET IT." — and writes it
-to `/output/entry.png`.
+`main.py` writes one 1024×1024 editorial cartoon to `/output/entry.png`:
+a golden retriever sitting proudly, chin high and half-lidded with smug
+calm, in the exploded fluff of a coral sofa cushion on a teal sofa. One
+paw is raised in a solemn oath, the other points accusingly at a tiny
+pristine halo-wearing cat on the armrest, and a speech bubble delivers
+the denial: "IT WAS THE CAT." Crime-scene evidence markers 1–2–3, a
+fluff judge wig, stuffing caught in the corner of its smile, and fluff
+drifts across seat and rug tell the whole story in one frame.
 
-The drawing is done by a small pure-stdlib vector rasterizer in the
-same file (supersampled 2×, box-downsampled, PNG encoded with `zlib`):
-no third-party packages, no network, no randomness, so every run
-produces byte-identical output well under the 1 MiB gate.
+The painterly gouache-style cartoon is embedded in `main.py` as
+base85 JPEG data; the program verifies its SHA-256 before writing.
+Pure stdlib, no network, no randomness: byte-identical output on every
+run, well under the 1 MiB gate.
 
 ## Run
 
