@@ -30,8 +30,10 @@ def main():
     if digest != EXPECTED_SHA256:
         raise SystemExit(f"entry.png checksum mismatch: {digest}")
     out = os.environ.get("ENTRY_OUTPUT", "/output/entry.png")
-    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    parent = os.path.dirname(os.path.abspath(out))
+    os.makedirs(parent, exist_ok=True)
     shutil.copyfile(src, out)
+    assert os.path.getsize(out) == len(data), "short copy"
     print(f"wrote {out} ({len(data)} bytes)")
 
 
